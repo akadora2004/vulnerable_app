@@ -7,5 +7,39 @@
     </head>
     <body>
         <h1>Vulnerable App</h1>
+
+        <form action="/" method="get">
+            <label for="customer_name">顧客名：</label>
+            <input type="text" id="customer_name" name="customer_name">
+            <button type="submit">安全に検索</button>
+        </form>
+
+        <form action="/unsafe" method="get">
+            <label for="unsafe_customer_name">顧客名：</label>
+            <input type="text" id="unsafe_customer_name" name="customer_name">
+            <button type="submit">危険な方法で検索</button>
+        </form>
+
+        <table border="1">
+            <tr>
+                <th>購入ID</th>
+                <th>顧客ID</th>
+                <th>顧客名</th>
+                <th>商品ID</th>
+                <th>商品名</th>
+                <th>個数</th>
+            </tr>
+
+            {% for purchase in purchases %}
+            <tr>
+                <td>{{ purchase[0] }}</td>
+                <td>{{ purchase[1] }}</td>
+                <td>{{ purchase[2] }}</td>
+                <td>{{ purchase[3] }}</td>
+                <td>{{ purchase[4] }}</td>
+                <td>{{ purchase[5] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
     </body>
 </html>
